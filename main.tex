@@ -1,0 +1,572 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+% Packages
+% ------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{siunitx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{nomencl}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage{eso-pic}
+\usepackage{transparent}
+
+
+\makenomenclature
+
+\geometry{margin=1in}
+\onehalfspacing
+
+% Header style
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{HVAC Project Report}
+\fancyhead[R]{\thepage}
+
+% ------------------------------------------------
+% Document
+% ------------------------------------------------
+\begin{document}
+
+% ------------------------------------------------
+% Cover Page
+% ------------------------------------------------
+\begin{titlepage}
+
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \transparent{0.06}%
+    \raisebox{4.5cm}{% move up from bottom
+      \hspace*{1cm}% move right from left
+      \includegraphics[width=1.2\textwidth]{images/watermark.jpg}%
+    }%
+  }%
+}
+
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/Uni_logo.png}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/dii_logo.png}
+  \end{minipage}
+
+  \vspace{3cm}
+
+{\Large Individual Project Report}
+
+\vspace{1.5cm}
+
+{\LARGE \textbf{Design and Sizing of a Full-Air HVAC System for an Office Building}}
+
+\vspace{2cm}
+
+{\large INQ0091662: HEATING VENTILATION AIR CONDITIONING SYSTEMS}
+
+
+\vspace{1.5cm}
+
+\begin{minipage}{0.45\textwidth}
+    \raggedright
+    {\large Author :} 
+    
+    \vspace{0.2cm}
+    Kaleb Kassa Lafebo 
+    
+    \vspace{0.2cm} 
+    
+
+\end{minipage}%
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \raggedleft
+   ID: 2158033
+    
+    \vspace{0.2cm}
+  
+\end{minipage}
+\vspace{2cm}
+ 
+\begin{minipage}{0.45\textwidth}
+    \raggedright
+    {\large Instructors:} 
+    
+    \vspace{0.2cm}
+    Prof. Michele De Carli
+    \vspace{0.2cm} 
+    
+    Eng. Marco Marigo
+\end{minipage}%
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \raggedleft
+    {\large } 
+    
+    \vspace{0.2cm}
+    
+    
+\end{minipage}
+
+\vfill
+
+{\large University of Padova}
+
+{\large May 2026}
+
+{\large Padova, Italy}
+
+\end{center}
+
+\end{titlepage}
+
+
+
+% ------------------------------------------------
+% Table of Contents
+% ------------------------------------------------
+\tableofcontents
+\listoftables
+\listoffigures
+\newpage
+
+
+% ------------------------------------------------
+% Nomenclature (Optional)
+% ------------------------------------------------
+\printnomenclature
+% =====================================================================
+% Main matter starts here (after your cover page / titlepage)
+% =====================================================================
+
+\section{General data of the dwelling}
+\label{sec:general-data}
+
+\subsection{Architectural design and plan layout}
+
+This technical assessment evaluates a single-story, detached residential dwelling characterized by a linear floor plan layout. The building features an overall external footprint measuring \(18.64\ \text{m}\) in length by \(6.64\ \text{m}\) in width, yielding a total gross exterior area of \(123.77\ \text{m}^2\). The clear internal floor-to-ceiling height across all thermal zones is uniform at \(2.70\ \text{m}\).
+
+The construction details specify three distinct wall types that define the interior spatial boundaries and thermal boundaries:
+\begin{itemize}
+  \item \textbf{External envelope walls}: \(400\ \text{mm}\) thick masonry assembly with integrated high-performance cavity thermal insulation.
+  \item \textbf{Standard interior partition walls}: \(120\ \text{mm}\) thick structural brick elements separating primary living areas.
+  \item \textbf{Bathroom partition boundary}: \(180\ \text{mm}\) thick acoustic- and moisture-enhanced wall layout.
+\end{itemize}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{Floorplan.png}
+    \caption{Floor Plan}
+    \label{fig:Floor Plan}
+\end{figure}
+
+The structural thermodynamic orientation of the rear wall, which contains the majority of the residential fenestration, is directly exposed to the south-east (SE) direction. Consequently, the opposing axis along the main facade contains the front door and primary living room view, with a north-west (NW) orientation. The master side exposure of the double bedroom faces north-east (NE).
+\subsection{Geometrical Matrix of the Thermal Zones}
+\label{sec:geom-matrix}
+The building is segmented into six distinct internal thermal zones. The net internal dimensions, calculated floor areas ($A$), and corresponding interior volumes ($V$) are structured in the engineering matrix below.
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{lcccc}
+        \hline
+        Thermal Zone / Spaces &  Width &  Depth & Net Floor Area & Net Air Volume \\
+                                       & (m)       & (m)       & (m\textsuperscript{2}) & (m\textsuperscript{3}) \\
+        \hline
+        Living Room              & $4$      & $6$      & $24$              & $64.8$              \\
+        Kitchen                  & $4.5$      & $3.8$      & $17.1$              & $46.17$              \\
+        Bathroom                 & $3$      & $1.8$      & $5.4$              & $14.58$              \\
+        Double Bedroom           & $4.5$      & $3.3$      & $14.85$              & $40.12$              \\
+        Single Bedroom           & $6$      & $4.5$      & $27$              & $72.9$              \\
+        Hallway   & ---    & ---  & $15.57$              & $42.04$              \\
+        \hline
+        Total Net Interior Spaces & ---         & ---         & $103.93\,\text{m}^2$  & $280.61\,\text{m}^3$ \\
+        \hline
+    \end{tabular}
+    \caption{Thermal zone geometric properties.}
+    \label{tab:thermal-zones}
+\end{table}
+\subsection{Opening and Fenestration Schedule}
+\label{sec:fensetration}
+
+The building openings consist of high-efficiency glazing units and insulated door configurations distributed to optimize solar heat gain balances and ventilation performance.
+\begin{table}[h]
+  \centering
+  \caption{Opening and fenestration schedule.}
+  \label{tab:openings}
+  \begin{tabular}{lccc}
+    \hline
+    \textbf{Component} & \textbf{Room allocation} & \textbf{Orientation} & \textbf{Dimensions} \\
+    & & & \textbf{(W\,$\times$\,H) / Net area (m$^{2}$)} \\
+    \hline
+    Window 1 & Living room & NE & 1.0\,m $\times$ 1.5\,m / 1.50 \\
+    Window 2 & Living room & SE & 2.0\,m $\times$ 1.0\,m / 2.00 \\
+    Window 3 & Kitchen     & SE & 2.0\,m $\times$ 1.5\,m / 3.00 \\
+    Window 4 & Bathroom    & SE & 1.0\,m $\times$ 1.5\,m / 1.50 \\
+    Window 5 & Single bedroom & SE & 1.0\,m $\times$ 1.5\,m / 1.50 \\
+    Window 6 & Double bedroom & SE & 1.0\,m $\times$ 1.5\,m / 1.50 \\
+    Window 7 & Double bedroom & SW & 1.0\,m $\times$ 1.5\,m / 1.50 \\
+    Main front door & Hallway spine & NW & 1.4\,m $\times$ 2.1\,m / 2.94 \\
+    Bathroom door   & Bathroom     & Internal & 1.0\,m $\times$ 2.1\,m / 2.10 \\
+    Internal doors  & All rooms    & Internal & 1.0\,m $\times$ 2.1\,m / 2.10 \\
+    \hline
+    \raggedright\textbf{Structural operational class}
+    & \multicolumn{3}{l}{\begin{tabular}{@{}p{0.75\linewidth}@{}}
+          Casement glazing (windows), \\
+          Double‑acting insulated entry (main front door), \\
+          Sliding assembly (bathroom door), \\
+          Single‑acting door (internal doors)
+        \end{tabular}} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+
+\subsection{Climatic Conditions (Padova / Venice Reference)}
+
+The Building is geographically situated in Padova, Veneto, Italy. In accordance with standard regional microclimate mapping, the thermal boundaries are established via the long-term meteorological tracking station data for Venice, Italy. The HVAC system is configured to maintain internal equilibrium under peak design parameters, facing the most critical winter and summer extremes.
+
+The technical baseline parameters are defined as follows:
+\begin{itemize}
+    \item \textbf{Winter Peak Design Conditions}
+
+Grounded on the extreme winter parameters for January, the system utilizes a conservative \(99.6\%\) confidence interval dry-bulb threshold of \(-4\,^{\circ}\mathrm{C}\) for peak heating capacity evaluation. The secondary \(99.0\%\) evaluation baseline rests at \(-2.8\,^{\circ}\mathrm{C}\).
+ \item \textbf{Summer Peak Design Conditions}
+Sized against the hottest month metrics (July), the cooling infrastructure is built to manage a peak summer outdoor dry-bulb temperature of \(31.1\,^{\circ}\mathrm{C}\), paired with a wet-bulb design temperature of \(23.5\,^{\circ}\mathrm{C}\) and a daily temperature swing range of \(8.8\,^{\circ}\mathrm{C}\).
+\item  \textbf{Macro-Energy Estimation Indices}
+Environmental heating and cooling indicators are compiled via the Degree Days (DD) framework, which scales outdoor variations against standard internal setpoints. Utilizing an \(18\,^{\circ}\mathrm{C}\) base temperature condition, the location registers a seasonal Heating Degree Day (HDD) value of \(2262\) and a Cooling Degree Day (CDD) value of \(1906\).
+
+\item  \textbf{Solar Radiative Irradiance Baseline}
+Peak summer solar load estimates use horizontal solar irradiance tracking data. For the critical July cooling sizing period, the location experiences a daily average total horizontal radiation index of \(6.05\,\text{kWh/m}^2\).
+
+\end{itemize}
+A complete assumptions and values are presented in Table \ref{tab:climatic_params} below.
+\begin{table}[htbp]
+\centering
+\caption{Engineering climatic parameters for Venice, Italy (regional reference).}
+\label{tab:climatic_params}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\bfseries}p{3.2cm}p{3.5cm}p{2.0cm}p{6.3cm}}
+  \toprule
+  & \textbf{Parameter} & \textbf{Value} & \textbf{Standard Application} \\
+  \midrule
+  Location & \multicolumn{3}{p{11.8cm}}{Regional Weather Station: Venice, Italy} \\
+  \midrule
+  Winter Design Temperature & Dry Bulb (99.6\%) & $-4.0\,\si{\celsius}$ & Sizing room peak heating loads ($\Phi_{HL}$) and heat pump capacity. \\
+  Winter Baseline & Dry Bulb (99.0\%) & $-2.8\,\si{\celsius}$ & System resilience. \\
+  Summer Design Temp.& Peak Dry Bulb (4\%) & $+31.1\,\si{\celsius}$ & Sizing chiller cooling peak loops and sensible loads. \\
+  Summer Coincident Temp.& Peak Wet Bulb (4\%) & $+23.5\,\si{\celsius}$ & Calculating peak summer latent heat and latent ventilation load. \\
+  Daily Temperature Swing & Summer Diurnal Range & $8.8\,\si{\celsius}$ & Tracking thermal lag and structural cooling load calculations. \\
+  Heating Degree Days (HDD) & Base $18\,\si{\celsius}$ environment & 2262 & Estimating seasonal building energy needs for space heating. \\
+  Cooling Degree Days (CDD) & Base $18\,\si{\celsius}$ environment & 1906 & Estimating seasonal building energy needs for space cooling. \\
+  Peak Horizontal Radiation & July Daily Avg. Irr & $6.05\,\si{kWh/m^2}$ & Calculating external solar heat gain through fenestrations. \\
+  \bottomrule
+\end{tabular}%
+}
+\end{table}
+\subsubsection{Winter vs.\ Summer Design Constraints}
+\label{sec:winter-summer-constraints}
+
+As dictated by standard HVAC operational guidelines, the configuration of the plant relies on two opposite engineering assumptions derived from this data:
+
+\paragraph{Winter Peak Conditions}
+The system operates under a steady‑state assumption on the coldest day. Solar radiation profiles ($Q_s = 0$) and internal heat gains ($Q_i = 0$) are strictly omitted to maintain a conservative, safety‑factored calculation envelope.
+
+\paragraph{Summer Peak Conditions}
+The system operates under a dynamic 24‑hour cycle. Solar radiation ($Q_s$) and internal occupancy heat/moisture gains ($Q_i$) are included at their peak values to prevent under‑sizing the cooling cycle.
+
+\subsection{Thermal transmittances (U-values)}
+Summarize the assumed U-values for opaque and transparent components
+(walls, roof, floor, windows, doors).
+
+\begin{table}[h!]
+  \centering
+  \caption{Assumed U-values of building envelope components.}
+  \label{tab:uvalues}
+  \begin{tabular}{lcc}
+    \hline
+    Component & U-value [W/(m\textsuperscript{2}K)] & Notes \\
+    \hline
+    External wall & & \\
+    Roof          & & \\
+    Floor         & & \\
+    Window        & & \\
+    Door          & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Peak load for heating}
+\label{sec:peak-heating}
+
+\subsection{Methodology and equations}
+Present the equations used for the transmission and ventilation
+heat transfer coefficients \(H_t\) and \(H_v\). Explain the main
+assumptions (set-point temperatures, infiltration/ventilation rates).
+
+\subsection{Heat transfer coefficients}
+Report \(H_t\), \(H_v\) and \(H_{\text{tot}}\) room by room and for
+the whole dwelling.
+
+\begin{table}[h!]
+  \centering
+  \caption{Heat transfer coefficients per room and overall.}
+  \label{tab:H-values}
+  \begin{tabular}{lccc}
+    \hline
+    Room & \(H_t\) [W/K] & \(H_v\) [W/K] & \(H_{\text{tot}}\) [W/K] \\
+    \hline
+    Room 1 & & & \\
+    Room 2 & & & \\
+    \vdots & & & \\
+    Total  & & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Peak heating load per room}
+Report the peak heating load for each room in absolute terms and
+specific per unit floor area.
+
+\begin{table}[h!]
+  \centering
+  \caption{Peak heating load per room.}
+  \label{tab:peak-heating-room}
+  \begin{tabular}{lccc}
+    \hline
+    Room & Area [m\textsuperscript{2}] & Peak load [W] & Specific load [W/m\textsuperscript{2}] \\
+    \hline
+    Room 1 & & & \\
+    Room 2 & & & \\
+    \vdots & & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Overall peak heating load}
+Summarize the overall peak load for the dwelling, both in absolute
+terms and specific values.
+
+\section{Net energy demand for heating}
+\label{sec:net-heating}
+
+\subsection{Degree-days method}
+Describe the simplified calculation method based on degree-days and
+state all main assumptions.
+
+\subsection{Results}
+Report the annual energy demand for space heating in absolute terms
+and specific per unit of floor area.
+
+\begin{table}[h!]
+  \centering
+  \caption{Net energy demand for space heating.}
+  \label{tab:net-heating}
+  \begin{tabular}{lcc}
+    \hline
+    Quantity & Value & Unit \\
+    \hline
+    Net energy demand (absolute) & & kWh/year \\
+    Net energy demand (specific) & & kWh/(m\textsuperscript{2} year) \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Sizing and net energy demand for DHW}
+\label{sec:DHW}
+
+\subsection{Description of the DHW system}
+Describe the selected DHW system (direct, indirect, instantaneous,
+with storage, storage type, operating temperatures).
+
+\subsection{Volume and coil power}
+Report the sizing calculations and the resulting storage volume and
+thermal power of the coil.
+
+\begin{table}[h!]
+  \centering
+  \caption{Main design parameters for the DHW system.}
+  \label{tab:DHW-design}
+  \begin{tabular}{lcc}
+    \hline
+    Parameter & Value & Unit \\
+    \hline
+    Storage volume & & L \\
+    Coil thermal power & & kW \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Net energy demand for DHW}
+Present the estimated specific energy demand for DHW in
+kWh/(m\textsuperscript{2} year).
+
+\section{Cooling load calculation}
+\label{sec:cooling}
+
+\subsection{Methodology (Carrier method)}
+Describe the Carrier method and the assumptions used for the cooling
+load calculation.
+
+\subsection{Energy balance diagrams}
+Show the diagrams that visualize the contributions of the different
+terms in the energy balance.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/carrier_diagram_room1.pdf}
+  \caption{Example of cooling load contributions for Room 1 (Carrier method).}
+  \label{fig:carrier-room1}
+\end{figure}
+
+\subsection{Cooling peak load per room and overall}
+Report the peak cooling load in each room and the total, in absolute
+and specific terms.
+
+\begin{table}[h!]
+  \centering
+  \caption{Peak cooling load per room and overall.}
+  \label{tab:peak-cooling}
+  \begin{tabular}{lccc}
+    \hline
+    Room & Area [m\textsuperscript{2}] & Peak load [W] & Specific load [W/m\textsuperscript{2}] \\
+    \hline
+    Room 1 & & & \\
+    Room 2 & & & \\
+    \vdots & & & \\
+    Total  & & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Sizing of the radiant floor system}
+\label{sec:radiant-floor}
+
+\subsection{System geometry}
+Describe the geometrical characteristics of the radiant floor system
+(panels, circuits, zones, pipe layout).
+
+\subsection{Design assumptions}
+Report the main assumptions: choice of circuits, pipe spacing,
+supply/return temperatures, and operating conditions.
+
+\subsection{Pressure drop calculation}
+Describe the method used for pressure drop calculation and present
+the main results.
+
+\begin{table}[h!]
+  \centering
+  \caption{Summary of hydraulic design for radiant floor circuits.}
+  \label{tab:radiant-hydraulic}
+  \begin{tabular}{lccc}
+    \hline
+    Circuit & Length [m] & Flow rate [kg/s] & Pressure drop [kPa] \\
+    \hline
+    Circuit 1 & & & \\
+    Circuit 2 & & & \\
+    \vdots    & & & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Selection of the heat pump}
+\label{sec:heat-pump}
+
+\subsection{Required heat capacity}
+Explain the method used to determine the required heat capacity at
+design conditions for space heating and DHW.
+
+\subsection{Heat pump model selection}
+Present the selected heat pump model and justify the choice with
+respect to capacity, COP, operating temperatures and integration
+with the distribution and DHW systems.
+
+\begin{table}[h!]
+  \centering
+  \caption{Main technical data of the selected heat pump.}
+  \label{tab:HP-data}
+  \begin{tabular}{lcc}
+    \hline
+    Parameter & Value & Unit \\
+    \hline
+    Nominal heating capacity & & kW \\
+    COP at design conditions & & - \\
+    Supply / return temperatures & & \(^\circ\)C \\
+    Electrical input & & kW \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{System schematics (optional)}
+If available, include schematics of the heat supply system (heat pump,
+circulation pumps, manifolds, DHW storage, control devices) and
+comment on the operation of the system.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/system_scheme.pdf}
+  \caption{Schematic of the heat supply system with heat pump, radiant floor and DHW storage.}
+  \label{fig:system-scheme}
+\end{figure}
+
+\section{Conclusions}
+
+Summarize the main design results, comment on the performance of the
+system (energy demands, peak loads, equipment sizing), and discuss
+possible improvements or alternative solutions.
+
+% =====================================================================
+% End of document
+% =====================================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{casestudy12}
+Case Study 12. \textit{Case study 12}.
+
+\bibitem{cen2019}
+European Committee for Standardization (CEN). \textit{EN 16798-1: Energy performance of buildings -- Ventilation for buildings -- Part 1: Indoor environmental input parameters for design and assessment of energy performance}. Brussels: CEN, 2019.
+
+\bibitem{manufacturernomogram}
+Manufacturer. \textit{Nomogram chart for vent sizing}.
+
+\bibitem{ashrae2025}
+ASHRAE. \textit{ASHRAE Handbook--Fundamentals} (SI Edition), Chapter 21: Duct Design. Atlanta, GA: American Society of Heating, Refrigerating and Air-Conditioning Engineers, 2025.
+
+\bibitem{uni10381}
+\textit{UNI 10381-2 nomograms for empirical pressure loss charts}.
+
+\bibitem{mcquiston2023}
+McQuiston, F. C., Parker, J. D., \& Spitler, J. D. \textit{Heating, Ventilating, and Air Conditioning: Analysis and Design} (6th ed.). Hoboken, NJ: John Wiley \& Sons, 2023.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Reference Table}
+
+\begin{table}[h!]
+\centering
+\caption{Reference table}
+\label{tab:ref-table}
+\begin{tabular}{ll}
+\hline
+Item & Value \\
+\hline
+A & 10 \\
+B & 20 \\
+\hline
+\end{tabular}
+\end{table}
+\end{document}
